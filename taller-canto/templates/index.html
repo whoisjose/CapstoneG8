@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Resumen del taller</h2>
+<p class="muted">{{ resumen|length }} alumno(s) activo(s) · {{ total_clases }} clase(s) registradas</p>
+
+<section class="card">
+  {% if resumen %}
+  <table>
+    <thead>
+      <tr><th>Alumno</th><th>Asistencia</th><th>Objetivos logrados</th><th>Promedio notas</th></tr>
+    </thead>
+    <tbody>
+    {% for r in resumen %}
+      <tr>
+        <td><a href="{{ url_for('alumno', alumno_id=r.id) }}">{{ r.nombre }}</a></td>
+        <td>{% if r.porcentaje is not none %}{{ '%.1f'|format(r.porcentaje) }}% ({{ r.presentes }}/{{ r.total_clases }}){% else %}—{% endif %}</td>
+        <td>{{ r.logrados }}/{{ r.objetivos }}</td>
+        <td>{% if r.promedio is not none %}{{ r.promedio }}{% else %}—{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>Aún no hay alumnos. <a href="{{ url_for('alumnos') }}">Crea el primero</a>.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+:root { --bg:#f6f5f9; --card:#fff; --ink:#1f1d2b; --muted:#6b6880; --accent:#5b3fd6; --ok:#1f7a4d; --err:#b3261e; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); line-height:1.45; }
+header { background:var(--accent); color:#fff; padding:.8rem 1.2rem; display:flex; gap:2rem; align-items:center; flex-wrap:wrap; }
+header h1 { margin:0; font-size:1.2rem; }
+nav { display:flex; gap:1rem; }
+nav a { color:#fff; text-decoration:none; opacity:.9; }
+nav a:hover { opacity:1; text-decoration:underline; }
+main { max-width:960px; margin:1.2rem auto; padding:0 1rem; }
+.card { background:var(--card); border-radius:10px; padding:1rem 1.2rem; margin:1rem 0; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+.narrow { max-width:360px; margin:3rem auto; }
+.muted { color:var(--muted); }
+.big { font-size:1.6rem; margin:.2rem 0; }
+table { width:100%; border-collapse:collapse; }
+th, td { text-align:left; padding:.45rem .5rem; border-bottom:1px solid #eee; vertical-align:top; }
+th { font-size:.85rem; color:var(--muted); }
+a { color:var(--accent); }
+label { display:flex; flex-direction:column; font-size:.85rem; color:var(--muted); gap:.2rem; }
+input, select, button { font:inherit; padding:.45rem .6rem; border:1px solid #cfcbe0; border-radius:6px; }
+button { background:var(--accent); color:#fff; border:none; cursor:pointer; }
+button:hover { filter:brightness(1.1); }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:.8rem; align-items:end; margin-top:.6rem; }
+.inline { display:flex; gap:.5rem; margin-top:.6rem; flex-wrap:wrap; }
+.inline input[type=text] { flex:1; min-width:200px; }
+.row { display:flex; justify-content:space-between; gap:1rem; align-items:center; padding:.4rem 0; border-bottom:1px solid #eee; flex-wrap:wrap; }
+.check { flex-direction:row; align-items:center; gap:.6rem; font-size:1rem; color:var(--ink); padding:.35rem 0; }
+.flash { padding:.6rem .9rem; border-radius:6px; margin:.6rem 0; }
+.flash.ok { background:#e3f4ea; color:var(--ok); }
+.flash.error { background:#fbe5e3; color:var(--err); }
+summary { cursor:pointer; color:var(--accent); }

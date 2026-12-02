@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Taller de Canto{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Taller de Canto</h1>
+    <nav>
+      <a href="{{ url_for('index') }}">Inicio</a>
+      <a href="{{ url_for('alumnos') }}">Alumnos</a>
+      <a href="{{ url_for('clases') }}">Clases y asistencia</a>
+      {% if session.get('auth') %}<a href="{{ url_for('logout') }}">Salir</a>{% endif %}
+    </nav>
+  </header>
+  <main>
+    {% for categoria, mensaje in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ categoria }}">{{ mensaje }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

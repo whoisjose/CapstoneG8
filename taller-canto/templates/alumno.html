@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}{{ a.nombre }}{% endblock %}
+{% block content %}
+<h2>{{ a.nombre }}</h2>
+<p class="muted">Ingreso: {{ a.fecha_ingreso }} · {{ a.email or 'sin correo' }} · {{ a.telefono or 'sin teléfono' }}</p>
+
+<section class="card">
+  <details>
+    <summary>Editar ficha</summary>
+    <form method="post" action="{{ url_for('editar_alumno', alumno_id=a.id) }}" class="grid">
+      <label>Nombre *<input type="text" name="nombre" value="{{ a.nombre }}" required></label>
+      <label>Correo<input type="email" name="email" value="{{ a.email or '' }}"></label>
+      <label>Teléfono<input type="text" name="telefono" value="{{ a.telefono or '' }}"></label>
+      <button type="submit">Guardar cambios</button>
+    </form>
+  </details>
+</section>
+
+<section class="card">
+  <h3>Asistencia</h3>
+  {% if asistencia.porcentaje is not none %}
+    <p class="big">{{ '%.1f'|format(asistencia.porcentaje) }}%
+      <span class="muted">({{ asistencia.presentes }} de {{ asistencia.total }} clases)</span></p>
+  {% else %}
+    <p class="muted">Sin clases registradas todavía.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h3>Objetivos y progreso</h3>
+  {% for o in objetivos %}
+    <div class="row">
+      <span>{{ o.descripcion }} <small class="muted">({{ o.fecha_creacion }})</small></span>
+      <form method="post" action="{{ url_for('estado_objetivo', objetivo_id=o.id) }}" class="inline">
+        <select name="estado">
+          {% for e in estados %}
+            <option value="{{ e }}" {% if e == o.estado %}selected{% endif %}>{{ e.replace('_', ' ') }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit">Actualizar</button>
+      </form>
+    </div>
+  {% else %}
+    <p class="muted">Sin objetivos definidos.</p>
+  {% endfor %}
+  <form method="post" action="{{ url_for('nuevo_objetivo', alumno_id=a.id) }}" class="inline">
+    <input type="text" name="descripcion" placeholder="Nuevo objetivo" required>
+    <button type="submit">Agregar objetivo</button>
+  </form>
+</section>
+
+<section class="card">
+  <h3>Registro de práctica personal</h3>
+  {% if practicas %}
+  <table>
+    <thead><tr><th>Fecha</th><th>Canción / ejercicio</th><th>Logro</th><th>Por reforzar</th><th>Autoevaluación</th></tr></thead>
+    <tbody>
+    {% for p in practicas %}
+      <tr>
+        <td>{{ p.fecha }}</td><td>{{ p.cancion }}</td>
+        <td>{{ p.logro or '—' }}</td><td>{{ p.por_reforzar or '—' }}</td>
+        <td>{{ p.autoevaluacion }}/5</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="muted">Aún no hay prácticas registradas.</p>
+  {% endif %}
+  <form method="post" action="{{ url_for('nueva_practica', alumno_id=a.id) }}" class="grid">
+    <label>Fecha<input type="date" name="fecha" value="{{ hoy }}"></label>
+    <label>Canción / ejercicio *<input type="text" name="cancion" required></label>
+    <label>¿Qué logré?<input type="text" name="logro"></label>
+    <label>¿Qué me falta reforzar?<input type="text" name="por_reforzar"></label>
+    <label>Autoevaluación (1-5) *<input type="number" name="autoevaluacion" min="1" max="5" required></label>
+    <button type="submit">Registrar práctica</button>
+  </form>
+</section>
+
+<section class="card">
+  <h3>Evaluaciones</h3>
+  {% if evaluaciones %}
+  <table>
+    <thead><tr><th>Fecha</th><th>Nota</th><th>Comentario</th></tr></thead>
+    <tbody>
+    {% for e in evaluaciones %}
+      <tr><td>{{ e.fecha }}</td><td>{{ '%.1f'|format(e.nota) }}</td><td>{{ e.comentario or '—' }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="muted">Sin evaluaciones registradas.</p>
+  {% endif %}
+  <form method="post" action="{{ url_for('nueva_evaluacion', alumno_id=a.id) }}" class="grid">
+    <label>Fecha<input type="date" name="fecha" value="{{ hoy }}"></label>
+    <label>Nota (1.0 - 7.0) *<input type="text" name="nota" required></label>
+    <label>Comentario<input type="text" name="comentario"></label>
+    <button type="submit">Registrar evaluación</button>
+  </form>
+</section>
+{% endblock %}

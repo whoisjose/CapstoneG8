@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Asistencia{% endblock %}
+{% block content %}
+<h2>Asistencia — {{ clase.tema }}</h2>
+<p class="muted">{{ clase.fecha }}</p>
+
+<section class="card">
+  {% if alumnos %}
+  <form method="post">
+    {% for al in alumnos %}
+      <label class="check">
+        <input type="checkbox" name="presente" value="{{ al.id }}"
+               {% if registros.get(al.id) == 1 %}checked{% endif %}>
+        {{ al.nombre }}
+      </label>
+    {% endfor %}
+    <button type="submit">Guardar asistencia</button>
+  </form>
+  {% else %}
+    <p>No hay alumnos activos. <a href="{{ url_for('alumnos') }}">Crea alumnos primero</a>.</p>
+  {% endif %}
+</section>
+{% endblock %}

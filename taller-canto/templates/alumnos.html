@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Alumnos{% endblock %}
+{% block content %}
+<h2>Alumnos</h2>
+
+<section class="card">
+  <h3>Nuevo alumno</h3>
+  <form method="post" class="grid">
+    <label>Nombre *<input type="text" name="nombre" required></label>
+    <label>Correo<input type="email" name="email"></label>
+    <label>Teléfono<input type="text" name="telefono"></label>
+    <label>Fecha de ingreso<input type="date" name="fecha_ingreso" value="{{ hoy }}"></label>
+    <button type="submit">Crear alumno</button>
+  </form>
+</section>
+
+<section class="card">
+  <h3>Listado</h3>
+  {% if alumnos %}
+  <table>
+    <thead><tr><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Ingreso</th></tr></thead>
+    <tbody>
+    {% for a in alumnos %}
+      <tr>
+        <td><a href="{{ url_for('alumno', alumno_id=a.id) }}">{{ a.nombre }}</a></td>
+        <td>{{ a.email or '—' }}</td>
+        <td>{{ a.telefono or '—' }}</td>
+        <td>{{ a.fecha_ingreso }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">Sin alumnos todavía.</p>
+  {% endif %}
+</section>
+{% endblock %}

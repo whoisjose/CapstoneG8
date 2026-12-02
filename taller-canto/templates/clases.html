@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Clases{% endblock %}
+{% block content %}
+<h2>Clases y asistencia</h2>
+
+<section class="card">
+  <h3>Nueva clase</h3>
+  <form method="post" class="grid">
+    <label>Fecha *<input type="date" name="fecha" value="{{ hoy }}" required></label>
+    <label>Tema *<input type="text" name="tema" required></label>
+    <button type="submit">Crear y marcar asistencia</button>
+  </form>
+</section>
+
+<section class="card">
+  <h3>Historial</h3>
+  {% if clases %}
+  <table>
+    <thead><tr><th>Fecha</th><th>Tema</th><th>Presentes</th><th></th></tr></thead>
+    <tbody>
+    {% for c in clases %}
+      <tr>
+        <td>{{ c.fecha }}</td><td>{{ c.tema }}</td>
+        <td>{{ c.presentes }}/{{ c.registrados }}</td>
+        <td><a href="{{ url_for('asistencia', clase_id=c.id) }}">Ver / editar asistencia</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="muted">Aún no hay clases.</p>
+  {% endif %}
+</section>
+{% endblock %}

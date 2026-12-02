@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Iniciar sesión{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h2>Iniciar sesión</h2>
+  <form method="post">
+    <label>Contraseña
+      <input type="password" name="password" required autofocus>
+    </label>
+    <button type="submit">Entrar</button>
+  </form>
+</section>
+{% endblock %}

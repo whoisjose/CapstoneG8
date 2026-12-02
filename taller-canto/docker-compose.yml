@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_PATH: /data/taller.db
+      # Valores de demostración: cámbialos con un archivo .env (ver README).
+      APP_PASSWORD: ${APP_PASSWORD:-profe123}
+      SECRET_KEY: ${SECRET_KEY:-cambiar-esta-clave-en-produccion}
+      SEED_DEMO: ${SEED_DEMO:-1}
+    volumes:
+      - taller_data:/data
+    restart: unless-stopped
+
+volumes:
+  taller_data:
